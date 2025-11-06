@@ -32,3 +32,10 @@ $ pnpm build:mac
 # For Linux
 $ pnpm build:linux
 ```
+
+
+## Add Shadcn UI components
+
+```bash
+$ pnpx shadcn@latest add input-group
+```
