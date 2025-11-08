@@ -1,10 +1,11 @@
-import * as React from "react"
-import { IconInnerShadowTop } from "@tabler/icons-react"
-import { useRouteNavigation, type NavItem } from "../lib/route-utils"
-import { NavDocuments } from "./nav-documents"
-import { NavMain } from "./nav-main"
-import { NavSecondary } from "./nav-secondary"
-import { NavUser } from "./nav-user"
+'use client'
+
+import * as React from 'react'
+import { IconInnerShadowTop } from '@tabler/icons-react'
+import { NavDocuments } from '@renderer/components/nav-documents'
+import { NavMain } from '@renderer/components/nav-main'
+import { NavSecondary } from '@renderer/components/nav-secondary'
+import { NavUser } from '@renderer/components/nav-user'
 import {
   Sidebar,
   SidebarContent,
@@ -12,35 +13,70 @@ import {
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
-  SidebarMenuItem,
-} from "./ui/sidebar"
+  SidebarMenuItem
+} from '@renderer/components/ui/sidebar'
+import { allRoutes } from '@renderer/routes'
+import type { NavItem } from '@renderer/types/navigation'
 
-export interface AllRouteMetadata {
+const staticData = {
   user: {
-    name: string
-    email: string
-    avatar: string
-  }
-  navMain: NavItem[]
-  auth: NavItem[]
-  navSecondary: NavItem[]
-}
-
-const staticData: AllRouteMetadata = {
-  user: {
-    name: "shadcn",
-    email: "m@example.com",
-    avatar: "/avatars/shadcn.jpg",
+    name: 'shadcn',
+    email: 'm@example.com',
+    avatar: '/avatars/shadcn.jpg'
   },
-  navMain: [],
-  auth: [],
-  navSecondary: [],
+  navMain: [] as NavItem[],
+  auth: [] as NavItem[],
+  navSecondary: [] as NavItem[]
 }
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>): React.JSX.Element {
-  const routeNav = useRouteNavigation()
+  // Group routes by their group property
+  const groupedRoutes = React.useMemo(() => {
+    return allRoutes.reduce<Record<string, typeof allRoutes>>((acc, route) => {
+      if (!acc[route.group]) {
+        acc[route.group] = []
+      }
+      acc[route.group].push(route)
+      return acc
+    }, {})
+  }, [])
 
-  const mergeAndSort = (target: NavItem[], source: NavItem[]) => {
+  // Convert to NavItem format
+  const routeNav = React.useMemo(
+    () => ({
+      navMain: (groupedRoutes.main || [])
+        .sort((a, b) => a.groupOrder - b.groupOrder)
+        .map((route) => ({
+          title: route.title,
+          url: route.path,
+          icon: route.icon,
+          groupOrder: route.groupOrder,
+          isActive: false
+        })),
+      auth: (groupedRoutes.auth || [])
+        .sort((a, b) => a.groupOrder - b.groupOrder)
+        .map((route) => ({
+          title: route.title,
+          url: route.path,
+          icon: route.icon,
+          groupOrder: route.groupOrder,
+          isActive: false
+        })),
+      navSecondary: (groupedRoutes.secondary || [])
+        .sort((a, b) => a.groupOrder - b.groupOrder)
+        .map((route) => ({
+          title: route.title,
+          url: route.path,
+          icon: route.icon,
+          groupOrder: route.groupOrder,
+          isActive: false
+        }))
+    }),
+    [groupedRoutes]
+  )
+
+  // Merge and sort helper function
+  const mergeAndSort = (target: NavItem[], source: NavItem[]): void => {
     target.push(...source)
     target.sort((a, b) => a.groupOrder - b.groupOrder)
   }
@@ -54,10 +90,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>): 
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton
-              asChild
-              className="data-[slot=sidebar-menu-button]:!p-1.5"
-            >
+            <SidebarMenuButton asChild className="data-[slot=sidebar-menu-button]:!p-1.5">
               <a href="#">
                 <IconInnerShadowTop className="!size-5" />
                 <span className="text-base font-semibold">KRAG Tech</span>

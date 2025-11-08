@@ -1,41 +1,42 @@
-import { IconCirclePlusFilled, type Icon } from "@tabler/icons-react"
-import { useState } from "react"
-import { Link } from "@tanstack/react-router"
+import { IconCirclePlusFilled } from '@tabler/icons-react'
+import { useState } from 'react'
+import { Link } from '@tanstack/react-router'
+import { allRoutes } from '@renderer/routes'
 
-import { Button } from "./ui/button"
+import { Button } from './ui/button'
 import {
   Sheet,
   SheetContent,
   SheetDescription,
   SheetHeader,
   SheetTitle,
-  SheetTrigger,
-} from "./ui/sheet"
+  SheetTrigger
+} from './ui/sheet'
 import {
   SidebarGroup,
   SidebarGroupContent,
   SidebarMenu,
   SidebarMenuButton,
-  SidebarMenuItem,
-} from "./ui/sidebar"
+  SidebarMenuItem
+} from './ui/sidebar'
 
-const quickCreateItems = [
-  { title: "User", description: "Create a new user account" },
-  { title: "Role", description: "Define a new role" },
-  { title: "Permission", description: "Add a new permission" },
-  { title: "Project", description: "Start a new project" },
-  { title: "Team", description: "Create a team" },
-]
+const quickCreateItems = allRoutes
+  .filter((route) => route.group !== 'secondary')
+  .map((route) => ({
+    title: route.title,
+    description: route.description,
+    url: route.path
+  }))
 
 export function NavMain({
-  items,
+  items
 }: {
   items: {
     title: string
     url: string
-    icon?: Icon
+    icon?: React.ComponentType
   }[]
-}) {
+}): React.JSX.Element {
   const [sheetOpen, setSheetOpen] = useState(false)
 
   return (
@@ -53,28 +54,25 @@ export function NavMain({
                   <span>Quick Create</span>
                 </SidebarMenuButton>
               </SheetTrigger>
-              <SheetContent>
+              <SheetContent className="overflow-y-auto pb-6">
                 <SheetHeader>
                   <SheetTitle>Quick Create</SheetTitle>
-                  <SheetDescription>
-                    Choose what you'd like to create
-                  </SheetDescription>
+                  <SheetDescription>Choose what you&apos;d like to create</SheetDescription>
                 </SheetHeader>
-                <div className="mt-6 space-y-2">
+                <div className="space-y-2 mx-3">
                   {quickCreateItems.map((item) => (
                     <Button
                       key={item.title}
                       variant="outline"
                       className="w-full justify-start text-left h-auto py-3"
-                      onClick={() => {
-                        setSheetOpen(false)
-                        // Handle navigation here
-                      }}
+                      asChild
                     >
-                      <div className="flex flex-col items-start gap-1">
-                        <span className="font-medium">{item.title}</span>
-                        <span className="text-xs text-muted-foreground">{item.description}</span>
-                      </div>
+                      <Link to={item.url} onClick={() => setSheetOpen(false)}>
+                        <div className="flex flex-col items-start gap-1">
+                          <span className="font-medium">{item.title}</span>
+                          <span className="text-xs text-muted-foreground">{item.description}</span>
+                        </div>
+                      </Link>
                     </Button>
                   ))}
                 </div>

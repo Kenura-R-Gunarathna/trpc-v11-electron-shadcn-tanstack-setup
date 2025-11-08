@@ -1,16 +1,16 @@
-"use client"
+'use client'
 
-import * as React from "react"
-import { type Icon } from "@tabler/icons-react"
-import { Link } from "@tanstack/react-router"
+import * as React from 'react'
+import { type Icon } from '@tabler/icons-react'
+import { Link } from '@tanstack/react-router'
 
 import {
   SidebarGroup,
   SidebarGroupContent,
   SidebarMenu,
   SidebarMenuButton,
-  SidebarMenuItem,
-} from "./ui/sidebar"
+  SidebarMenuItem
+} from './ui/sidebar'
 
 export function NavSecondary({
   items,
@@ -21,7 +21,7 @@ export function NavSecondary({
     url: string
     icon: Icon
   }[]
-} & React.ComponentPropsWithoutRef<typeof SidebarGroup>) {
+} & React.ComponentPropsWithoutRef<typeof SidebarGroup>): React.JSX.Element {
   return (
     <SidebarGroup {...props}>
       <SidebarGroupContent>

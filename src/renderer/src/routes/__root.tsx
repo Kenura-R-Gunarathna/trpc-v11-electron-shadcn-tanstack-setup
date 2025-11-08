@@ -1,9 +1,18 @@
-import { AppSidebar, SiteHeader, SidebarInset, SidebarProvider } from './index'
+// src\renderer\src\routes\__root.tsx
+
+import { SidebarInset, SidebarProvider } from '@renderer/components/ui/sidebar'
+import { SiteHeader } from '@renderer/components/site-header'
+import { AppSidebar } from '@renderer/components/app-sidebar'
 import { createRootRoute, Outlet } from '@tanstack/react-router'
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
+import type { RouteMetadata } from '@renderer/types/navigation'
 import React from 'react'
 
-const RootLayout = (): React.JSX.Element => (
+declare module '@tanstack/react-router' {
+  interface StaticDataRouteOption extends Partial<RouteMetadata> {}
+}
+
+const App = (): React.JSX.Element => (
   <SidebarProvider
     style={
       {
@@ -27,4 +36,7 @@ const RootLayout = (): React.JSX.Element => (
   </SidebarProvider>
 )
 
-export const Route = createRootRoute({ component: RootLayout })
+export const Route = createRootRoute({
+  component: App,
+  notFoundComponent: () => <div>404 Not Found</div>
+})

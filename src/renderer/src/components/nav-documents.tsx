@@ -1,15 +1,15 @@
-"use client"
+'use client'
 
-import { useState } from "react"
+import { useState } from 'react'
 import {
   IconDots,
   // IconFolder,
   // IconShare3,
   // IconTrash,
   type IconProps,
-  type Icon,
-} from "@tabler/icons-react"
-import { Link } from "@tanstack/react-router"
+  type Icon
+} from '@tabler/icons-react'
+import { Link } from '@tanstack/react-router'
 
 // import {
 //   DropdownMenu,
@@ -24,13 +24,13 @@ import {
   SidebarMenu,
   // SidebarMenuAction,
   SidebarMenuButton,
-  SidebarMenuItem,
+  SidebarMenuItem
   // useSidebar,
-} from "./ui/sidebar"
+} from './ui/sidebar'
 
 export function NavDocuments({
   items,
-  maxVisible = 6,
+  maxVisible = 6
 }: {
   items: {
     title: string
@@ -38,10 +38,10 @@ export function NavDocuments({
     icon: React.ForwardRefExoticComponent<IconProps & React.RefAttributes<Icon>>
   }[]
   maxVisible?: number
-}) {
+}): React.JSX.Element {
   // const { isMobile } = useSidebar()
   const [showAll, setShowAll] = useState(false)
-  
+
   const visibleItems = showAll ? items : items.slice(0, maxVisible)
   const hasMore = items.length > maxVisible
 
@@ -96,7 +96,7 @@ export function NavDocuments({
         ))}
         {hasMore && (
           <SidebarMenuItem>
-            <SidebarMenuButton 
+            <SidebarMenuButton
               onClick={() => setShowAll(!showAll)}
               className="text-sidebar-foreground/70"
             >

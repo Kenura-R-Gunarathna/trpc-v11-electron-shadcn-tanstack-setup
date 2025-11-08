@@ -20,6 +20,10 @@ $ pnpm install
 $ pnpm dev
 ```
 
+```bash
+$ pnpm dev --watch --sourcemap
+```
+
 ### Build
 
 ```bash
