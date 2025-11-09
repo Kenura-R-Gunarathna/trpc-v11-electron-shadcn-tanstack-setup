@@ -1,10 +1,8 @@
-import { contextBridge, ipcRenderer } from 'electron'
-import { electronAPI } from '@electron-toolkit/preload'
+// src\preload\index.ts
 
-// Custom APIs for renderer
-const api = {
-  ping: () => ipcRenderer.invoke('ping')
-}
+import { contextBridge } from 'electron'
+import { electronAPI } from '@electron-toolkit/preload'
+import { exposeElectronTRPC } from 'trpc-electron/main'
 
 // Use `contextBridge` APIs to expose Electron APIs to
 // renderer only if context isolation is enabled, otherwise
@@ -12,13 +10,11 @@ const api = {
 if (process.contextIsolated) {
   try {
     contextBridge.exposeInMainWorld('electron', electronAPI)
-    contextBridge.exposeInMainWorld('api', api)
+    exposeElectronTRPC()
   } catch (error) {
     console.error(error)
   }
 } else {
   // @ts-ignore (define in dts)
   window.electron = electronAPI
-  // @ts-ignore (define in dts)
-  window.api = api
 }
